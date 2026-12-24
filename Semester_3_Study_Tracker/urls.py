@@ -1,5 +1,5 @@
 """
-URL configuration for Semester_2_Study_Tracker project.
+URL configuration for StudyHub project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/6.0/topics/http/urls/
