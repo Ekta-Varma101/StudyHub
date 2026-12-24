@@ -5,6 +5,5 @@ from .models import Subjects
 admin.site.register(Subjects)
 
 # for adminpanel
-# username:studytracker
-# password:studytracker123
-
+# username:StudyHub
+# password:studyHub123
