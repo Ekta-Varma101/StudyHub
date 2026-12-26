@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate,login,logout
 from Subjects.models import Subjects
 from Topics.models import Topics
+from semester.models import Sem
 
 
 def signup(request):
@@ -58,6 +59,7 @@ def login_user(request):
 
 def deshboard(request):
     sub=Subjects.objects.all()
+    sem_count=Sem.objects.all()
     sub_count=Subjects.objects.count()
     topic_count=Topics.objects.count()
     practical_count=Subjects.objects.filter(sub_nature="Practical").count()
@@ -69,6 +71,7 @@ def deshboard(request):
         
     context={
         "data":sub,
+        "sem_count":sem_count,
         "sub_count":sub_count,
         "topic_count":topic_count,
         "practical_count":practical_count,

@@ -10,7 +10,7 @@
             <i class="fas fa-book"></i>
             <h2>
                 Study Tracker
-                <span>Semester 3</span>
+                
             </h2>
         </div>
 
@@ -18,6 +18,11 @@
             <a href="/deshboard_subjects/" class="nav-item ">
                 <i class="fas fa-home"></i>
                 Dashboard
+            </a>
+
+            <a href="/semester/" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                Semester
             </a>
 
             <a href="/subjects/" class="nav-item">
@@ -135,7 +140,7 @@
 
 
         <a href="/subjects/maindelete/{{data.sub_name}}" class="btn btn-danger">Delete</a>
-        <a href="{% url 'alltopics' %}" class="btn btn-purple">Views</a>
+        <a href="{% url 'alltopics' %}" class="btn btn-purple">Topics</a>
     </div>
 
     

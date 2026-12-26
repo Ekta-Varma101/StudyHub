@@ -8,7 +8,7 @@
             <i class="fas fa-book"></i>
             <h2>
                 Study Tracker
-                <span>Semester 3</span>
+                
             </h2>
         </div>
 
@@ -16,6 +16,11 @@
             <a href="/deshboard_subjects/" class="nav-item ">
                 <i class="fas fa-home"></i>
                 Dashboard
+            </a>
+
+            <a href="/semester/" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                Semester
             </a>
 
             <a href="/subjects/" class="nav-item">
@@ -67,55 +72,40 @@
         </a>
     </div>
 
-    <div class="subjects-table-container">
+    
+                    
 
-        <table class="subjects-table">
+        <section class="dashboard-section">
 
-            <thead>
-                <tr>
-                    <th>Subject ID</th>
-                    <th>Code</th>
-                    <th>Subject Name</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+            <h2>My Subjects</h2>
 
-            <tbody>
+
+            <div class="subject-grid" style="line-height: 20px;">
 
                 {% for i in data %}
-
-                <tr>
-                    <td>{{ i.sub_id }}</td>
-                    <td>{{ i.sub_code }}</td>
-
-                    <td>
-                        <a href="/subjects/singlesub/{{i.sub_name}}" class="subject-name">
-                            {{ i.sub_name }}
+                <div class="subject-card" >
+                    <h5>{{i.sem_id}}</h5>
+                    <h3>{{i.sub_name}}</h3>
+                    <p>{{i.sub_type}}</p>
+                    <p>{{i.sub_nature}}</p>
+                    <p>{{i.sub_credit}}</p>
+                    <p>Total Topics :- {{i.topics_set.count}}</p>
+                    <a href="/subjects/update/{{i.sub_name}}" class="view-btn" >
+                            Update
+                    </a>
+                     <a href="/subjects/delete/{{i.sub_name}}" class="view-btn" >
+                            Delete
                         </a>
-                    </td>
-
-                    <td>
-                        <a href="/subjects/singlesub/{{i.sub_name}}" class="view-btn">
-                            View
-                        </a>
-                    </td>
-                </tr>
-
-                {% empty %}
-
-                <tr>
-                    <td colspan="5" class="no-subject">
-                        No subjects found
-                    </td>
-                </tr>
-
+                    <a href="/subjects/topic/{{i.sub_id}}" class="view-btn" >
+                            Topic
+                    </a>
+                </div>
                 {% endfor %}
 
-            </tbody>
 
-        </table>
+        </section>
 
-    </div>
+    
 
     
 

@@ -12,5 +12,6 @@ urlpatterns=[
     path('confirm/<str:sub_name>',views.confirm),
     path('maindelete/<str:sub_name>',views.maindelete,name="maindelete"),
     path('singlesub/<str:sub_name>',views.singlesub,name="singlesub"),
+    path('topic/<int:id>',views.topic,name="topic")
 
 ]

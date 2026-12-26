@@ -9,8 +9,12 @@ from Subjects.models import Subjects
 # Create your views here.
 def home(request):
     data=Sem.objects.all()
+    for sem in data:
+        sem.total=Subjects.objects.filter(sem_id=sem).count
+        sem.theory=Subjects.objects.filter(sem_id=sem,sub_nature='Theory').count()
+        sem.practical=Subjects.objects.filter(sem_id=sem,sub_nature='Practical').count()
     context={
-        "data":data
+        "data":data,
     }
     return render(request,"semester/home.html",context)
 

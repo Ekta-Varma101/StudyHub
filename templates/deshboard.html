@@ -10,7 +10,7 @@
             <i class="fas fa-book"></i>
             <h2>
                 Study Tracker
-                <span>Semester 3</span>
+                
             </h2>
         </div>
 
@@ -61,6 +61,13 @@
         <div class="stats-grid">
 
             <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>{{sub_count}}</h3>
+                <p>Total Semester</p>
+            </div>
+
+
+            <div class="stat-card">
                 <i class="fas fa-book"></i>
                 <h3>{{sub_count}}</h3>
                 <p>Total Subjects</p>
@@ -79,12 +86,7 @@
                 <p>Theory Subjects</p>
             </div>
 
-            <div class="stat-card">
-                <i class="fas fa-chart-line"></i>
-                <h3>{{progress}}%</h3>
-                <p>Overall Progress</p>
-            </div>
-
+            
         </div>
 
 
@@ -92,26 +94,27 @@
 
         <section class="dashboard-section">
 
-            <h2>My Subjects</h2>
+            <h2>My Semester</h2>
 
 
-            <div class="subject-grid">
+            <div class="stats-grid">
 
-                {% for i in data %}
-                <div class="subject-card">
-                    <h3>{{i.sub_name}}</h3>
-                    <p>{{i.sub_type}}</p>
-
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: {{i.prog}}%;"></div>
-                    </div>
-
-                    <div class="progress-info">
-                        <span>Progress</span>
-                        <span>{{i.prog}}%</span>
-                    </div>
+            {% for i in sem_count %}
+           
+                <div class="stat-card" style="width: 300px; line-height: 25px;">
+                    <i class="fas fa-book"></i>
+                    <h3>{{i.sem_name}}</h3>
+                    <p><b>Starting Date :- </b>{{i.created_at}}</p>
+                    <p><b>Description :-</b> {{i.desc}}</p>
+                    <p><b>Total Subjects :- </b>{{i.subjects_set.count}}</p>
+                
                 </div>
-                {% endfor %}
+                
+            {% endfor %}
+
+        
+
+        </div>
 
 
         </section>

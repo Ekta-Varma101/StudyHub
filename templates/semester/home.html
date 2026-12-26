@@ -10,7 +10,7 @@
             <i class="fas fa-book"></i>
             <h2>
                 Study Hub
-                <span>Semester </span>
+                
             </h2>
         </div>
 
@@ -22,7 +22,7 @@
 
             <a href="/semester/" class="nav-item">
                 <i class="fas fa-book-open"></i>
-                Semeser
+                Semester
             </a>
 
             <a href="/subjects/" class="nav-item">
@@ -79,11 +79,14 @@
 
             {% for i in data %}
            
-                <div class="stat-card" style="width: 300px;">
+                <div class="stat-card" style="width: 300px; line-height: 25px;">
                     <i class="fas fa-book"></i>
                     <h3>{{i.sem_name}}</h3>
                     <p><b>Starting Date :- </b>{{i.created_at}}</p>
-                    <p>Total Subjects</p><br>
+                    <p><b>Description :-</b> {{i.desc}}</p>
+                    <p><b>Total Subjects :- </b>{{i.total}}</p>
+                    <p><b>Theory Subjects :- </b>{{i.theory}}</p>
+                    <p><b>Practical Subjects :- </b>{{i.practical}}</p><br>
                     <a href="/semester/update/{{i.sem_id}}" class="view-btn" >
                             Update
                     </a>

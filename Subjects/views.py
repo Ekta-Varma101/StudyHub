@@ -18,6 +18,7 @@ def add(request):
         if(request.method=="POST"):
             print("hello")
             sem_id=request.POST.get("sem_id")
+            sub_id=request.POST.get("sub_id")
             sub_name=request.POST.get("sub_name")
             sub_code=request.POST.get("sub_code")
             sub_type=request.POST.get("sub_type")
@@ -34,7 +35,8 @@ def add(request):
                     return render(request,"subjects/add.html",context)
                 
             Subjects.objects.create(
-                sem_id=sem_id,
+                sem_id_id=sem_id,
+                sub_id=sub_id,
                 sub_name=sub_name,
                 sub_code=sub_code,
                 sub_type=sub_type,
@@ -64,7 +66,9 @@ def searchupdate(request):
 def update(request,sub_name):
     try:
         data=Subjects.objects.get(sub_name=sub_name)
+        sub=Sem.objects.all()
         if(request.method=="POST"):
+            sem_id=request.POST.get("sem_id")
             sub_id=request.POST.get("sub_id")
             sub_name=request.POST.get("sub_name")
             sub_code=request.POST.get("sub_code")
@@ -73,7 +77,8 @@ def update(request,sub_name):
             credit=request.POST.get("credit")
             desc=request.POST.get("desc")
             prog=request.POST.get("progress")
-    
+
+            data.sem_id_id=sem_id
             data.sub_id=sub_id
             data.sub_name=sub_name
             data.sub_code=sub_code
@@ -93,7 +98,8 @@ def update(request,sub_name):
         return render(request,"subjects/update.html",context2)
 
     context={
-        "data":data
+        "data":data,
+        "sub":sub
     }
     return render(request,"subjects/update.html",context)
 
@@ -172,5 +178,15 @@ def singlesub(request,sub_name):
             "error":"Not found Subject with this name"
         }
     return render(request,"subjects/searchsinglesub.html",context)
+
+
+def topic(request,id):
+    data=Topics.objects.filter(sub_id_id=id)
+    sub=Subjects.objects.get(sub_id=id)
+    context={
+        "data":data,
+        "sub":sub
+    }
+    return render(request,"subjects/topic.html",context)
 
 
