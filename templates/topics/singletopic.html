@@ -102,6 +102,13 @@
 
     <p><b>Overview:</b> {{i.overview }}</p>
 
+    <div class="subject-buttons">
+        <a href="/topics/update/{{i.topic_id}}" class="btn btn-purple">Update</a>
+
+
+        <a href="/topics/maindelete/{{i.topic_id}}" class="btn btn-danger">Delete</a>
+    </div>
+
     
     </div>
     {% endfor %}

@@ -4,6 +4,7 @@ from django.contrib.auth import authenticate,login,logout
 from Subjects.models import Subjects
 from Topics.models import Topics
 from semester.models import Sem
+from django.contrib.auth.decorators import login_required
 
 
 def signup(request):
@@ -56,7 +57,7 @@ def login_user(request):
         print(e)
     return render(request,"login.html",context)
 
-
+@login_required
 def deshboard(request):
     sub=Subjects.objects.all()
     sem_count=Sem.objects.all()

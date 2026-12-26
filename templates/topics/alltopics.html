@@ -90,6 +90,15 @@
                 <td style="width:100px"><p>{{j.difficulty}}</p></td>
                 <td style="width:120px"><p >Self Study      <input type="checkbox" {% if j.self_study != null and j.self_study == "on" %}checked{% endif %} class="topic-checkbox"></p></td>
                 <td style="width:300px"><p>{{j.overview}}</p></td>
+                <td><a href="/topics/update/{{j.topic_id}}" class="view-btn" >
+                            Update
+                    </a></td>
+                <td><a href="/topics/delete/{{j.topic_id}}" class="view-btn" >
+                            Delete
+                    </a></td>
+                <td><a href="/topics/singletopic/{{j.topic_name}}" class="view-btn" >
+                            View
+                    </a></td>
                 </tr>
             </div>
             </table>
