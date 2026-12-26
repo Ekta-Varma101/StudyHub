@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect
 from .models import Subjects
 from Topics.models import Topics
+from semester.models import Sem
 
 # Create your views here.
 def home(request):
@@ -12,10 +13,11 @@ def home(request):
 
 def add(request):
     data=Subjects.objects.all()
+    p_data=Sem.objects.all()
     try:
         if(request.method=="POST"):
             print("hello")
-            sub_id=request.POST.get("sub_id")
+            sem_id=request.POST.get("sem_id")
             sub_name=request.POST.get("sub_name")
             sub_code=request.POST.get("sub_code")
             sub_type=request.POST.get("sub_type")
@@ -32,7 +34,7 @@ def add(request):
                     return render(request,"subjects/add.html",context)
                 
             Subjects.objects.create(
-                sub_id=sub_id,
+                sem_id=sem_id,
                 sub_name=sub_name,
                 sub_code=sub_code,
                 sub_type=sub_type,
@@ -45,8 +47,10 @@ def add(request):
             return redirect("allsubjects")
     except Exception as e:
         print("error:",e)
-    return render(request,"subjects/add.html")
-
+    context={
+        "sub":p_data
+    }
+    return render(request,"subjects/add.html",context)
 
 def searchupdate(request):
     try:

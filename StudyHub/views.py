@@ -65,7 +65,7 @@ def deshboard(request):
     sum=0
     for i in sub:
         sum=sum+i.prog
-    average=int(sum/sub_count)
+    average=int(sum/sub_count) if sub_count>0 else 0
         
     context={
         "data":sub,

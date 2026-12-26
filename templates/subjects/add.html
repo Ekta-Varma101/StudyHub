@@ -99,10 +99,12 @@
             {% csrf_token %}
 
             <div class="form-group">
-            
-                <label for="subject_id">Subject ID:</label>
-                <input type="test" name="sub_id">
-            
+            <lable>Semester Name:</lable>
+                <select name="sem_id">
+                    {% for i in sub %}
+                    <option value="{{i.sem_id}}">{{i.sem_name}}</option>
+                    {% endfor %}
+                </select>
             </div>
 
             <div class="form-group">

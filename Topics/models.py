@@ -3,10 +3,10 @@ from Subjects.models import Subjects
 
 # Create your models here.
 class Topics(models.Model):
-    topic_id=models.CharField(primary_key=True)
+    topic_id=models.AutoField(primary_key=True)
     sub_id=models.ForeignKey(
         Subjects,
-        on_delete=models.SET_NULL,
+        on_delete=models.CASCADE,
         null=True,
         blank=True
     )

@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% block 'content' %}
+
+<div class="app-container">
+
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fas fa-book"></i>
+            <h2>
+                Study Hub
+                <span>Semester </span>
+            </h2>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="/deshboard_subjects/" class="nav-item ">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+
+            <a href="/semester/" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                Semester
+            </a>
+
+            <a href="/subjects/" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                Subjects
+            </a>
+
+            <a href="/topics/" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                Topic
+            </a>
+
+            
+        </nav>
+
+        <div class="logout">
+            <a href="/login/" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+<div class="subject-page">
+
+    <div class="subject-page-header">
+        <div>
+            <h1>Update Semester</h1>
+            <p>Update the details of your Semester.</p>
+        </div>
+
+        <a href="/semester/" class="add-subject-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Semester
+        </a>
+    </div>
+    
+    
+
+
+    <div class="add-subject-card">
+
+        <div class="form-title">
+            <div class="form-icon">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+
+            <div>
+                <h2>Edit Semester Details</h2>
+                <p>Make changes to the semester information.</p>
+            </div>
+        </div>
+        
+         {% if error %}
+
+                <div class="error-page">
+
+        
+                <div class="error-card">
+
+                <div class="error-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                
+
+                <h4>Something went wrong</h4>
+
+                <p>
+                    {{error}}
+                </p>
+
+
+            </div>
+
+        </div>
+
+{% endif %}
+<br><br>
+
+        
+        
+
+
+        <form method="POST">
+
+            <!-- Django ke liye -->
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="semester_id">Semester ID</label>
+
+                <input
+                    type="text"
+                    id="sem_id"
+                    name="sem_id"
+                    value="{{ data.sem_id }}"
+                    placeholder="Enter Semester id"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="semester_name">Semester Name</label>
+
+                <input
+                    type="text"
+                    id="sem_name"
+                    name="sem_name"
+                    value="{{ data.sem_name }}"
+                    placeholder="Enter semester name"
+                >
+            </div>
+
+            
+
+            
+
+
+                
+
+           
+
+            <div class="form-group">
+                <lable>Description:</lable>
+                <textarea cols="100" rows="5" name="desc">{{data.desc}}</textarea>     
+            
+            </div>
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+                    <label for="credit">Starting Date</label>
+                    <input type="date" value="{{data.created_at|date:'Y-m-d'}}" name="created_at">
+                </div>
+
+
+                
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-purple">
+                    <i class="fa-solid fa-check"></i>
+                    Update Semester
+                </button>
+
+                <a href="/semester/" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+    </div>
+
+    
+    
+{% endblock %}

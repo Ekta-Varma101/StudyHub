@@ -25,4 +25,5 @@ urlpatterns = [
     path('deshboard_subjects/',views.deshboard,name="deshboard"),
     path('subjects/',include('Subjects.urls')),
     path('topics/',include('Topics.urls')),
+    path('semester/',include('semester.urls')),
 ]

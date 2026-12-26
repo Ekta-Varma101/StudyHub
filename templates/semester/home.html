@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block 'content' %}
+
+
+            <div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fas fa-book"></i>
+            <h2>
+                Study Hub
+                <span>Semester </span>
+            </h2>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="/deshboard_subjects/" class="nav-item ">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+
+            <a href="/semester/" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                Semeser
+            </a>
+
+            <a href="/subjects/" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                Subjects
+            </a>
+
+            <a href="/topics/" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                Topic
+            </a>
+
+            
+        </nav>
+
+        <div class="logout">
+            <a href="/login/" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    
+
+
+    <main class="main-content">
+
+
+        <div class="subject-page">
+
+    <div class="subject-page-header">
+        <div>
+            <h1>All Semesters</h1>
+        </div>
+
+        
+
+        <a href="/semester/add/" class="add-subject-btn">
+            + Add Semester
+        </a>
+    </div>
+
+        
+
+
+
+
+</div>
+        <!-- Statistics -->
+
+        <div class="stats-grid">
+
+            {% for i in data %}
+           
+                <div class="stat-card" style="width: 300px;">
+                    <i class="fas fa-book"></i>
+                    <h3>{{i.sem_name}}</h3>
+                    <p><b>Starting Date :- </b>{{i.created_at}}</p>
+                    <p>Total Subjects</p><br>
+                    <a href="/semester/update/{{i.sem_id}}" class="view-btn" >
+                            Update
+                    </a>
+                     <a href="/semester/delete/{{i.sem_id}}" class="view-btn" >
+                            Delete
+                        </a>
+                    <a href="/semester/singlesem/{{i.sem_id}}" class="view-btn" >
+                            View
+                    </a>
+                
+                </div>
+                
+            {% endfor %}
+
+        
+
+        </div>
+
+
+        <!-- Subjects -->
+
+        
+
+        <!-- Today's Tasks -->
+
+    </main>
+
+</div>
+            
+
+
+
+{% endblock %}
